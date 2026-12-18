@@ -11,6 +11,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Ordnerstruktur anlegen
+        run: |
+          mkdir -p src/main/java/de/kickrvoice
+          mv *.kt src/main/java/de/kickrvoice/
+          mv AndroidManifest.xml src/main/
+          sed -i '/sourceSets {/,/^    }$/d' build.gradle.kts
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
